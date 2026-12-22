@@ -68,4 +68,6 @@
 - [technical-writing](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)
 - [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
 
-原文は MIT License、Copyright (c) 2026 Lauren Tan です。ライセンスの全文は、各スキルのフォルダーの `LICENSE` にあります。
+原文は MIT License、Copyright (c) 2026 Lauren Tan です。原文のライセンスの全文は、各スキルのフォルダーの `LICENSE` にあります。
+
+このリポジトリも MIT License で公開します。全文は [LICENSE](LICENSE) にあります。
