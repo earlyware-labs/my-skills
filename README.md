@@ -1,6 +1,6 @@
 # my-skills
 
-日本語の文章を書くための Claude Code 用スキルを 2 つ収めています。
+日本語の文章を書くためのスキルを 2 つ収めています。Claude Code、Codex、GitHub Copilot で使えます。
 
 | スキル | 用途 |
 |---|---|
@@ -11,39 +11,68 @@
 
 ## インストールする
 
-1. リポジトリを取得します。
+インストールには [skills](https://github.com/vercel-labs/skills) を使います。Node.js が必要です。
 
-	```
-	git clone https://github.com/earlyware-labs/my-skills.git
-	```
+次のコマンドを実行します。
 
-2. 2 つのフォルダーを、Claude Code のスキル用フォルダーにコピーします。
+```
+npx skills add earlyware-labs/my-skills -g -a claude-code codex github-copilot -s '*'
+```
 
-	macOS と Linux では、次のコマンドを実行します。
+skills は、2 つのスキルを次のフォルダーに入れます。
 
-	```
-	mkdir -p ~/.claude/skills
-	cp -r my-skills/technical-writing-ja my-skills/unslop-ja ~/.claude/skills/
-	```
+| エージェント | フォルダー |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex、GitHub Copilot | `~/.agents/skills/` |
 
-	Windows の PowerShell では、次のコマンドを実行します。
+特定のプロジェクトだけで使うときは、そのプロジェクトのフォルダーで `-g` を付けずに実行します。インストール先は `.claude/skills/` と `.agents/skills/` です。
 
-	```
-	New-Item -ItemType Directory -Force "$HOME\.claude\skills"
-	Copy-Item -Recurse my-skills\technical-writing-ja, my-skills\unslop-ja "$HOME\.claude\skills\"
-	```
+一部のエージェントだけで使うときは、`-a` のあとに使うエージェントだけを書きます。
 
-特定のプロジェクトだけで使うときは、コピー先をそのプロジェクトの `.claude/skills/` にします。
+## 更新する
+
+次のコマンドを実行します。
+
+```
+npx skills update -g
+```
 
 ## 使う
 
-スキルは、依頼の内容に合うと Claude Code が自動で読み込みます。次の依頼が当てはまります。
+スキルは、依頼の内容に合うとエージェントが自動で読み込みます。次の依頼が当てはまります。
 
 - 「この README を読みやすくして」
 - 「設計書をレビューして」
 - 「この文章の AI っぽさを消して」
 
-スキルを指定して使うときは、`/technical-writing-ja` か `/unslop-ja` と入力します。
+Claude Code でスキルを指定して使うときは、`/technical-writing-ja` か `/unslop-ja` と入力します。
+
+## スキルを編集する
+
+スキルを編集するマシンでは、skills を使わず、エージェントのフォルダーからこのリポジトリへリンクを張ります。リポジトリを編集すると、どのエージェントにもその場で反映されます。
+
+リンクを張ったマシンでは、このリポジトリを対象に `npx skills add` を実行しません。skills がリンクを通して、リポジトリのファイルを上書きするおそれがあります。
+
+Windows の PowerShell では、リポジトリのフォルダーで次のコマンドを実行します。
+
+```
+foreach ($s in "technical-writing-ja", "unslop-ja") {
+	foreach ($d in "$HOME\.claude\skills", "$HOME\.agents\skills") {
+		New-Item -ItemType Directory -Force $d | Out-Null
+		New-Item -ItemType Junction -Path "$d\$s" -Target "$PWD\$s"
+	}
+}
+```
+
+macOS と Linux では、リポジトリのフォルダーで次のコマンドを実行します。
+
+```
+for d in ~/.claude/skills ~/.agents/skills; do
+	mkdir -p "$d"
+	ln -s "$PWD/technical-writing-ja" "$PWD/unslop-ja" "$d/"
+done
+```
 
 ## 試験の結果と既知の問題
 
