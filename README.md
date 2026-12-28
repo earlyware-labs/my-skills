@@ -1,6 +1,6 @@
 # my-skills
 
-日本語で使うエージェント向けのスキルを 4 つ収めています。Claude Code、Codex、GitHub Copilot で使えます。
+日本語で使うエージェント向けのスキルを 5 つ収めています。Claude Code、Codex、GitHub Copilot で使えます。
 
 | スキル | 用途 |
 |---|---|
@@ -8,8 +8,11 @@
 | [unslop-ja](unslop-ja/SKILL.md) | 日本語の文章から AI 特有の癖を取り除く。文章の種類は問わない |
 | [how-ja](how-ja/SKILL.md) | コードベースを調べ、仕組みや処理の流れを日本語で説明する |
 | [why-ja](why-ja/SKILL.md) | コードや設計が今の形になった理由を、コミットと PR の記録から調べて日本語で説明する |
+| [teach-ja](teach-ja/SKILL.md) | `how-ja` と `why-ja` で調べた結果を、一つの平易な説明にまとめて日本語で教える |
 
 `technical-writing-ja` は、扱うすべての文書に `unslop-ja` を適用します。`technical-writing-ja` を使うときは、`unslop-ja` も入れます。
+
+`teach-ja` は、`how-ja`、`why-ja`、`unslop-ja` の `SKILL.md` を読んで使います。`teach-ja` を使うときは、この 3 つも同じフォルダーに入れます。
 
 ## インストールする
 
@@ -21,7 +24,7 @@
 npx skills add earlyware-labs/my-skills -g -a claude-code codex github-copilot -s '*'
 ```
 
-skills は、4 つのスキルを次のフォルダーに入れます。
+skills は、5 つのスキルを次のフォルダーに入れます。
 
 | エージェント | フォルダー |
 |---|---|
@@ -50,12 +53,12 @@ npx skills update -g
 
 Claude Code でスキルを指定して使うときは、`/technical-writing-ja` か `/unslop-ja` と入力します。
 
-`how-ja` と `why-ja` は、エージェントが自動では読み込みません。質問のたびに調査が始まるのを避けるためです。使うときは、スキルを指定して質問します。
+`how-ja`、`why-ja`、`teach-ja` は、エージェントが自動では読み込みません。質問のたびに調査が始まるのを避けるためです。使うときは、スキルを指定して質問します。
 
 | エージェント | 入力の例 |
 |---|---|
-| Claude Code、GitHub Copilot | `/how-ja 認証はどう動いているの`、`/why-ja なぜセッションを Redis に置いたの` |
-| Codex | `$how-ja 認証はどう動いているの`、`$why-ja なぜセッションを Redis に置いたの` |
+| Claude Code、GitHub Copilot | `/how-ja 認証はどう動いているの`、`/why-ja なぜセッションを Redis に置いたの`、`/teach-ja この変更を教えて` |
+| Codex | `$how-ja 認証はどう動いているの`、`$why-ja なぜセッションを Redis に置いたの`、`$teach-ja この変更を教えて` |
 
 ## スキルを編集する
 
@@ -66,7 +69,7 @@ Claude Code でスキルを指定して使うときは、`/technical-writing-ja`
 Windows の PowerShell では、リポジトリのフォルダーで次のコマンドを実行します。
 
 ```
-foreach ($s in "technical-writing-ja", "unslop-ja", "how-ja", "why-ja") {
+foreach ($s in "technical-writing-ja", "unslop-ja", "how-ja", "why-ja", "teach-ja") {
 	foreach ($d in "$HOME\.claude\skills", "$HOME\.agents\skills") {
 		New-Item -ItemType Directory -Force $d | Out-Null
 		New-Item -ItemType Junction -Path "$d\$s" -Target "$PWD\$s"
@@ -79,7 +82,7 @@ macOS と Linux では、リポジトリのフォルダーで次のコマンド�
 ```
 for d in ~/.claude/skills ~/.agents/skills; do
 	mkdir -p "$d"
-	ln -s "$PWD/technical-writing-ja" "$PWD/unslop-ja" "$PWD/how-ja" "$PWD/why-ja" "$d/"
+	ln -s "$PWD/technical-writing-ja" "$PWD/unslop-ja" "$PWD/how-ja" "$PWD/why-ja" "$PWD/teach-ja" "$d/"
 done
 ```
 
@@ -99,16 +102,17 @@ done
 
 書き直した結果は、元の文書と見比べてから採用します。
 
-`how-ja` と `why-ja` は、エージェントで動かす試験をしていません。
+`how-ja`、`why-ja`、`teach-ja` は、エージェントで動かす試験をしていません。
 
 ## 出典とライセンス
 
-4 つのスキルは、[cursor/plugins](https://github.com/cursor/plugins) の pstack にある次のスキルを元に、日本語向けに作り直したものです。
+5 つのスキルは、[cursor/plugins](https://github.com/cursor/plugins) の pstack にある次のスキルを元に、日本語向けに作り直したものです。
 
 - [technical-writing](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)
 - [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
 - [how](https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md)
 - [why](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md)
+- [teach](https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md)
 
 原文は MIT License、Copyright (c) 2026 Lauren Tan です。原文のライセンスの全文は、各スキルのフォルダーの `LICENSE` にあります。
 
