@@ -89,7 +89,3 @@ description: 日本語の技術文書を書く、直す、レビューすると�
 - コード例は、リポジトリの書式に合わせて字下げする。決まりがなければタブを使う。YAML のようにタブを使えない形式ではスペースを使う。
 - パスは実在するものを書く。
 - 件数やディレクトリ構成についての記述は、それを取り込むコミットの時点で正しくする。同じ結果を再生成するコマンドも添える。
-
----
-
-出典: [cursor/plugins の technical-writing スキル](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)を日本語の文書向けに改変した。原文は Diátaxis、Google developer style、STE(Simplified Technical English)、Global English の四つの規範を基にしている。原文は MIT License、Copyright (c) 2026 Lauren Tan。全文は [LICENSE](LICENSE) にある。
