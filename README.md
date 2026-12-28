@@ -1,6 +1,6 @@
 # my-skills
 
-日本語で使うエージェント向けのスキルを 5 つ収めています。Claude Code、Codex、GitHub Copilot で使えます。
+日本語で使うエージェント向けのスキルを 6 つ収めています。Claude Code、Codex、GitHub Copilot で使えます。
 
 | スキル | 用途 |
 |---|---|
@@ -9,10 +9,13 @@
 | [how-ja](how-ja/SKILL.md) | コードベースを調べ、仕組みや処理の流れを日本語で説明する |
 | [why-ja](why-ja/SKILL.md) | コードや設計が今の形になった理由を、コミットと PR の記録から調べて日本語で説明する |
 | [teach-ja](teach-ja/SKILL.md) | `how-ja` と `why-ja` で調べた結果を、一つの平易な説明にまとめて日本語で教える |
+| [delegate-review](delegate-review/SKILL.md) | 成果物の作成を別のエージェントに任せ、さらに別のエージェントのレビューを通してから仕上げる |
 
 `technical-writing-ja` は、扱うすべての文書に `unslop-ja` を適用します。`technical-writing-ja` を使うときは、`unslop-ja` も入れます。
 
 `teach-ja` は、`how-ja`、`why-ja`、`unslop-ja` の `SKILL.md` を読んで使います。`teach-ja` を使うときは、この 3 つも同じフォルダーに入れます。
+
+`delegate-review` は、作成役に Claude Code、レビュー役に Codex を使います。`claude` と `codex` のコマンドが要ります。[Herdr](https://github.com/herdrdev/herdr) の中で使うと、作成役とレビュー役がペインで動きます。
 
 ## インストールする
 
@@ -24,7 +27,7 @@
 npx skills add earlyware-labs/my-skills -g -a claude-code codex github-copilot -s '*'
 ```
 
-skills は、5 つのスキルを次のフォルダーに入れます。
+skills は、6 つのスキルを次のフォルダーに入れます。
 
 | エージェント | フォルダー |
 |---|---|
@@ -60,6 +63,28 @@ Claude Code でスキルを指定して使うときは、`/technical-writing-ja`
 | Claude Code、GitHub Copilot | `/how-ja 認証はどう動いているの`、`/why-ja なぜセッションを Redis に置いたの`、`/teach-ja この変更を教えて` |
 | Codex | `$how-ja 認証はどう動いているの`、`$why-ja なぜセッションを Redis に置いたの`、`$teach-ja この変更を教えて` |
 
+## delegate-review を自動で使う
+
+`delegate-review` を入れただけでは、エージェントが自分で作業を進めて、スキルを使わないことがあります。対象の依頼で毎回使わせるには、[delegate-review/always-on.md](delegate-review/always-on.md) の決まりを、エージェントが毎回読む指示ファイルに入れます。
+
+指示ファイルは、すべてのプロジェクトの会話に効きます。対象は、ファイルを新しく作る依頼と、大きく書き換える依頼です。
+
+指示ファイルがすでにあるときは、次のコマンドを実行せず、同じ内容をファイルの末尾に足します。
+
+Claude Code では、`~/.claude/CLAUDE.md` から決まりを取り込みます。macOS、Linux、Windows の Git Bash で、次のコマンドを実行します。
+
+```
+echo '@~/.claude/skills/delegate-review/always-on.md' > ~/.claude/CLAUDE.md
+```
+
+GitHub Copilot CLI では、決まりを `~/.copilot/copilot-instructions.md` にコピーします。このファイルは別のファイルを取り込めないので、`always-on.md` を更新したら、コピーし直します。
+
+```
+cp ~/.agents/skills/delegate-review/always-on.md ~/.copilot/copilot-instructions.md
+```
+
+確実に使わせたい依頼では、`/delegate-review 依頼の内容` のようにスキルを指定します。
+
 ## スキルを編集する
 
 スキルを編集するマシンでは、skills を使わず、エージェントのフォルダーからこのリポジトリへリンクを張ります。リポジトリを編集すると、どのエージェントにもその場で反映されます。
@@ -69,7 +94,7 @@ Claude Code でスキルを指定して使うときは、`/technical-writing-ja`
 Windows の PowerShell では、リポジトリのフォルダーで次のコマンドを実行します。
 
 ```
-foreach ($s in "technical-writing-ja", "unslop-ja", "how-ja", "why-ja", "teach-ja") {
+foreach ($s in "technical-writing-ja", "unslop-ja", "how-ja", "why-ja", "teach-ja", "delegate-review") {
 	foreach ($d in "$HOME\.claude\skills", "$HOME\.agents\skills") {
 		New-Item -ItemType Directory -Force $d | Out-Null
 		New-Item -ItemType Junction -Path "$d\$s" -Target "$PWD\$s"
@@ -82,7 +107,7 @@ macOS と Linux では、リポジトリのフォルダーで次のコマンド�
 ```
 for d in ~/.claude/skills ~/.agents/skills; do
 	mkdir -p "$d"
-	ln -s "$PWD/technical-writing-ja" "$PWD/unslop-ja" "$PWD/how-ja" "$PWD/why-ja" "$PWD/teach-ja" "$d/"
+	ln -s "$PWD/technical-writing-ja" "$PWD/unslop-ja" "$PWD/how-ja" "$PWD/why-ja" "$PWD/teach-ja" "$PWD/delegate-review" "$d/"
 done
 ```
 
@@ -128,7 +153,7 @@ done
 
 ## 出典とライセンス
 
-5 つのスキルは、[cursor/plugins](https://github.com/cursor/plugins) の pstack にある次のスキルを元に、日本語向けに作り直したものです。
+`delegate-review` を除く 5 つのスキルは、[cursor/plugins](https://github.com/cursor/plugins) の pstack にある次のスキルを元に、日本語向けに作り直したものです。
 
 - [technical-writing](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)
 - [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
