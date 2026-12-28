@@ -29,6 +29,8 @@ description: 成果物の作成を別のエージェントに任せ、さらに�
 
 > <依頼文のパス> を読み、そこに書かれた依頼を最後まで進めてください
 
+作業フォルダーは、どちらの方法でも、指揮役の今の作業フォルダーにする。成果物の保存先が別の場所でも変えない。新しいフォルダーや信頼されていないフォルダーで起動すると、Claude Code がフォルダーを信頼するかを尋ねる画面で止まる。
+
 ### Herdr の中
 
 ペインを 2 つ作り、作成役とレビュー役を起動する。詳しい使い方は `herdr` スキルにある。
@@ -38,12 +40,17 @@ herdr pane split --current --direction right --cwd "<作業フォルダー>" --n
 herdr agent start <作成役の名前> --kind claude --pane <作成役のペイン> --timeout 60000 -- --model claude-opus-5-6 --permission-mode auto
 herdr pane split --pane <作成役のペイン> --direction down --cwd "<作業フォルダー>" --no-focus
 herdr agent start <レビュー役の名前> --kind codex --pane <レビュー役のペイン> --timeout 60000 -- -m gpt-6.3-astra -s read-only
+herdr agent read <作成役の名前> --source visible
+herdr agent read <レビュー役の名前> --source visible
 herdr agent prompt <作成役の名前> "<作成役に送る文>"
+herdr agent wait <作成役の名前> --until working --timeout 30000
 ```
 
 - ペインの ID は、`pane split` が返す JSON の `.result.pane.pane_id` から読む。推測しない。
 - 名前は `[a-z][a-z0-9_-]{0,31}` に合わせ、`herdr agent list` に出る名前と重ならないものにする。レビュー役の名前は、依頼文に書いた名前と同じにする。
-- `agent prompt` がエラーで終わっても、送り直さない。`herdr agent get` と `herdr agent read` で作成役の状態を確かめ、作業中なら手順 3 に進む。作業を始めていなければ、その状況をユーザーに伝える。
+- `agent start` が成功を返しても、起動しているとは限らない。`agent read` で両方の役の画面を読み、入力欄が出ていることを確かめてから、作成役に文を送る。フォルダーの信頼や承認を尋ねる画面が出ていたら、答えず、文も送らず、ユーザーに伝えて指示を待つ。
+- `agent wait` が成功したら、作成役は作業を始めている。手順 3 に進む。
+- `agent prompt` か `agent wait` がエラーで終わっても、送り直さない。`herdr agent get` と `herdr agent read` で作成役の状態を確かめる。作業中なら手順 3 に進む。作業を始めていなければ、状況をユーザーに伝えて指示を待つ。
 - `/` で始まる文を送るときは PowerShell を使う。Windows の Git Bash は、`/` で始まる引数をパスに書き換える。
 
 ### Herdr の外
